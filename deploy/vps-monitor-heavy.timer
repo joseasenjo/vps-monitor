@@ -1,0 +1,9 @@
+[Unit]
+Description=vps-monitor: cada hora
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=1h
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,18 @@
+[Unit]
+Description=vps-monitor: panel de solo lectura (127.0.0.1)
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/vps-monitor
+EnvironmentFile=-/etc/vps-monitor/config.env
+ExecStart=/usr/bin/python3 -m vpsmonitor serve
+DynamicUser=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+ReadOnlyPaths=/var/lib/vps-monitor
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+[Unit]
+Description=vps-monitor: metricas pesadas (carpetas, paquetes, SSH, certificados)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/vps-monitor
+EnvironmentFile=-/etc/vps-monitor/config.env
+ExecStart=/usr/bin/python3 -m vpsmonitor collect --heavy
+Nice=15
+IOSchedulingClass=idle
+TimeoutStartSec=300

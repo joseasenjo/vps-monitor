@@ -1,0 +1,10 @@
+[Unit]
+Description=vps-monitor: recoger metricas ligeras
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/vps-monitor
+EnvironmentFile=-/etc/vps-monitor/config.env
+ExecStart=/usr/bin/python3 -m vpsmonitor collect
+Nice=10
+TimeoutStartSec=120
